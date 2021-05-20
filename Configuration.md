@@ -1,5 +1,3 @@
-# Configuration
-
 ## List of content:
 * [Locations](#locations)
 * [Merge](#merge)
