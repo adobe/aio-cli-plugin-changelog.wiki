@@ -1,5 +1,3 @@
-# Development installation
-
 ## Technical Requirements
 * [NodeJS 12 or higher](https://nodejs.org/en/download/)
 * [AIO CLI](https://github.com/adobe/aio-cli)
