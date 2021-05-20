@@ -1,6 +1,6 @@
 # Configuration
 
-##List of content:
+## List of content:
 * [Locations](#locations)
 * [Merge](#merge)
 * [Options](#options)
