@@ -111,18 +111,18 @@ See [semantic versioning](https://semver.org/) to get more info about possible r
 ## Example
 ```
 {
-  "<organization>/<repository>:<branch>" {
-    "releaseLine": <from>..<to>@<version>:<filter>
+  "<organization>/<repository>:<branch>": {
+    "releaseLine": "<from>..<to>@<version>:<filter>"
     "combine": {
       "<organization>/<repository>:<branch>": {
-        "releaseLine": <from>..<to>@<version>:<filter>
+        "releaseLine": "<from>..<to>@<version>:<filter>"
       },
       "<organization>/<repository>:<branch>": {
-        "releaseLine": <from>..<to>@<version>:<filter>
+        "releaseLine": "<from>..<to>@<version>:<filter>"
       }
     },
     "loader": {
-      "name": <loader-name>,
+      "name": "<loader-name>",
       "config": {
         "exclude": {
           "<filter>": <filter-config>
