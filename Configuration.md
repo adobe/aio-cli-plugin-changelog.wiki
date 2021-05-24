@@ -8,7 +8,7 @@
 `aio-cli-plugin-changelog` supports store configuration next places: 
 
 * Anywhere on the local machine (Required to provide a link to the configuration when running the command).  
-**Example:** `aio changelog -c ./config.json`
+**Example:** `aio changelog:generate -c ./config.json`
 * Using AIO CLI Config ([aio-cli-plugin-config](https://github.com/adobe/aio-cli-plugin-config)). You will need to set your config under `changelog` namespace in AIO Config.  
 **Example:** `aio config set CHANGELOG -f ./config.json`
 * In project repository.  
