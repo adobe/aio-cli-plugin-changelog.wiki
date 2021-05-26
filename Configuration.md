@@ -68,7 +68,7 @@ That's means, in the case when local machine/AIO configuration declared the same
 | `format ` | false | `md` | <li>md</li> | format for output file |
 | `template ` | true | - | <li>pullrequest</li> | Template name |
 | `filename ` | true | - | - | Output file name |
-| `projectPath ` | true | - | - | Project folder path |
+| `path ` | true | - | - | Folder path |
 
 #### Output strategies list
 | Option | Description
