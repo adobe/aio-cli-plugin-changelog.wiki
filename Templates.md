@@ -3,6 +3,10 @@
 * [Example](#example)
 
 ## Declaration
+
+### Requirments
+All templates must be located in `<project_folder>/src/templates` folder.
+
 ### Template repeats
 
 The repeats are used to iterate the list of entities.
