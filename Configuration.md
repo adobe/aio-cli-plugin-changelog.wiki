@@ -68,7 +68,7 @@ That's means, in the case when local machine/AIO configuration declared the same
 | `format ` | false | `md` | <li>md</li> | format for output file |
 | `template ` | true | - | <li>pullrequest</li> | Template name |
 | `filename ` | true | - | - | Output file name |
-| `path ` | true | - | - | Folder path |
+| `path ` | false | - | - | Folder path. The result file will be created in the same place with config file. |
 
 #### Output strategies list
 | Option | Description
