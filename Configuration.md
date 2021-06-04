@@ -1,26 +1,28 @@
-## List of content:
+## List of content
 * [Locations](#locations)
 * [Merge](#merge)
 * [Options](#options)
 * [Example](#example)
 
-## Locations
-`aio-cli-plugin-changelog` supports store configuration next places: 
+## Location
+`aio-cli-plugin-changelog` can read the configuration from the following locations: 
 
-* Anywhere on the local machine (Required to provide a link to the configuration when running the command).  
+* Local machine (Required to provide a link to the configuration when running the command).  
 **Example:** `aio changelog:generate -c ./config.json`
-* Using AIO CLI Config ([aio-cli-plugin-config](https://github.com/adobe/aio-cli-plugin-config)). You will need to set your config under `changelog` namespace in AIO Config.  
+* AIO CLI Config ([aio-cli-plugin-config](https://github.com/adobe/aio-cli-plugin-config)). You will need to set your config under `changelog` namespace in AIO Config.  
 **Example:** `aio config set CHANGELOG -f ./config.json`
-* In project repository.  
-The config should be committed to the `.github` folder by the `changelog.json` name.   
-_Make sure that provided Github token has read access to the repositry!_   
+* Project repository.  
+The config should be committed to the `.github` folder with the `changelog.json` name.   
+_Make sure that provided Github token has read access to the repository!_   
 **Example:** [.github/changelog.json](https://github.com/oco-test/main-repo/blob/main/.github/changelog.json)
 
-## Merge
-The configuration from the local machine or from AIO Config will be merged with the remote configuration stored in the project repository.  
-The application will use a merged configuration to generate a changelog.
-Merge prioritization is set up in favor of local machine/AIO configuration.  
-That's means, in the case when local machine/AIO configuration declared the same option with remote config, the option value will be overridden by the local machine/AIO configuration.  
+## Merging
+The configuration from the local machine or from AIO Config will be merged with the remote configuration stored in the project repository.
+
+The application will use the merged configuration to generate a changelog.
+
+Merge prioritization is set up in favor of local machine/AIO configuration. 
+It means that in case when local machine/AIO configuration declares the same option as remote config, the option value will be overridden by the local machine/AIO configuration.  
 
 **Example:**  
 | Local Machine / AIO Config  | Remote Project Repository | Result (merged) Config file
@@ -32,11 +34,11 @@ That's means, in the case when local machine/AIO configuration declared the same
 
 | Option  | Is Required | Default | Nested options | Example | Description
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| `<organization>/<repository>:<branch>` | partially (see [namespace](#namespace)) | - | - | `adobe/aio-cli-plugin-changelog:master` | a combination of organization, repository, and branch is named namespace. Thus, the config can contain multiple namespaces. The tool asynchronously generates a changelog for each namespace. |
-| `combine`  | false  | - | `releaseLine` | - | provide a list of related namespaces. For example, if your project consists of multiple repositories and wants to create a changelog containing data from all repositories, you should use this option. |
-| `releaseLine `  | false  | see [release line](#release-line) | - | - | define from-to brackets to collect content. |
-| `loader `  | true  | - | see [Loader options](#loader-options) | - | responsible to load Pull Request or Issue data from Github. |
-| `output `  | partially  | - | see [Output options](#output-options) | - | esult file configuration. |
+| `<organization>/<repository>:<branch>` | partially (see [namespace](#namespace)) | - | - | `adobe/aio-cli-plugin-changelog:master` | A combination of organization, repository, and branch is named namespace. Thus, the config can contain multiple namespaces. The tool asynchronously generates a changelog for each namespace |
+| `combine`  | false  | - | `releaseLine` | - | Provide a list of related namespaces. For example, if your project consists of multiple repositories and you want to create a changelog which will contain data from all repositories, you should use this option |
+| `releaseLine `  | false  | see [release line](#release-line) | - | - | Define from-to brackets to collect content |
+| `loader `  | true  | - | see [Loader options](#loader-options) | - | Responsible for loading pull request or issue data from GitHub |
+| `output `  | partially  | - | see [Output options](#output-options) | - | Output file configuration |
 
 #### Namespace
 `<organization>/<repository>:<branch>`
@@ -52,8 +54,8 @@ That's means, in the case when local machine/AIO configuration declared the same
 | ------------- | ------------- | ------------- | ------------- |
 | `<from>` | `current` | see [Release Line Types](#release-line-types) | Starting point |
 | `<to>` | `now` |  see [Release Line Types](#release-line-types) | Ending point |
-| `<version>` | `patch` |  see [Version Types](#version-types) | The version for next release. |
-| `<filter>` | - |  RegExp | Filter RegExp. Use it for excluding some releases. |
+| `<version>` | `patch` |  see [Version Types](#version-types) | The version for next release |
+| `<filter>` | - |  RegExp | Filter RegExp. Use it for excluding some releases |
 
 #### Loader options
 | Option   | Avaliable values | Description
@@ -64,23 +66,23 @@ That's means, in the case when local machine/AIO configuration declared the same
 #### Output options
 | Option   | Is Required | Default | Avaliable values | Description
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| `strategy ` | false | `merge` | see [Output strategies list](#output-strategies-list) | responsible for output file |
-| `format ` | false | `md` | <li>md</li> <li>json</li> <li>json-format-magento</li>| format for output file |
+| `strategy ` | false | `merge` | see [Output strategies list](#output-strategies-list) | Responsible for output file |
+| `format ` | false | `md` | <li>md</li> <li>json</li> <li>json-format-magento</li>| Format for output file |
 | `template ` | true | - | <li>pullrequest</li> | Template name |
 | `filename ` | true | - | - | Output file name |
-| `path ` | false | - | - | Folder path. The result file will be created in the same place with config file. |
+| `path ` | false | - | - | Folder path. The result file will be created in the same directory with the config file |
 
 #### Output strategies list
 | Option | Description
 | ------------- | ------------- |
-| `merge` | merged with an existing file |
-| `create` | create a new file |
+| `merge` | Merge with an existing file |
+| `create` | Create a new file |
 
 #### Loader config options
 | Option   | Is Required | Avaliable values | Description
 | ------------- | ------------- | ------------- | ------------- |
-| `exclude` | false | <li>labels</li> | excludes some data based on specific criteria |
-| `groupBy` | false | <li>labels</li> | group loaded data based on specific criteria |
+| `exclude` | false | <li>labels</li> | Excludes some data based on the defined criteria |
+| `groupBy` | false | <li>labels</li> | Group the data based on the defined criteria |
 
 
 #### Version Types
@@ -88,9 +90,9 @@ See [semantic versioning](https://semver.org/) to get more info about possible r
 
 | Option   | Example | Description
 | ------------- | ------------- | ------------- |
-| `patch` | `1.0.0 -> 1.0.1` | Increment patch version of last release |
-| `minor` | `1.0.0 -> 1.1.0` | Increment minor version of last release |
-| `major` | `1.0.0 -> 2.0.0` |Increment major version of last release |
+| `patch` | `1.0.0 -> 1.0.1` | Increment patch version of the last release |
+| `minor` | `1.0.0 -> 1.1.0` | Increment minor version of the last release |
+| `major` | `1.0.0 -> 2.0.0` |Increment major version of the last release |
 | `custom`| `1.2.3-custom` | Custom version |
 
 #### Release Line Types
