@@ -54,7 +54,7 @@ It means that in case when local machine/AIO configuration declares the same opt
 `<from>..<to>@<version>:<filter>`
 | Option  | Default | Value Types | Description
 | ------------- | ------------- | ------------- | ------------- |
-| `<from>` | `current` | see [Release Line Types](#release-line-types) | Starting point |
+| `<from>` | `current` | see [Release Line Types](#release-line-types) | Starting point. Example: 1.1..1.3 will include information about 1.1 release. |
 | `<to>` | `now` |  see [Release Line Types](#release-line-types) | Ending point |
 | `<version>` | `patch` |  see [Version Types](#version-types) | The version for next release |
 | `<filter>` | - |  RegExp | Filter RegExp. Use it for excluding some releases |
