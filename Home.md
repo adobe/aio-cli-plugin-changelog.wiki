@@ -36,7 +36,7 @@ It means that in case when local machine/AIO configuration declares the same opt
 
 | Option  | Is Required | Default | Nested options | Example | Description
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| `<organization>/<repository>:<branch>` | partially (see [namespace](#namespace)) | - | - | `adobe/aio-cli-plugin-changelog:master` | A combination of organization, repository, and branch is named namespace. Thus, the config can contain multiple namespaces. The tool asynchronously generates a changelog for each namespace |
+| `<organization>/<repository>:<branch>` | required | (see [namespace](#namespace)) | - | `adobe/aio-cli-plugin-changelog:master` | A combination of organization, repository, and branch is named namespace. Thus, the config can contain multiple namespaces. The tool asynchronously generates a changelog for each namespace |
 | `combine`  | false  | - | `releaseLine` | - | Provide a list of related namespaces. For example, if your project consists of multiple repositories and you want to create a changelog which will contain data from all repositories, you should use this option |
 | `releaseLine `  | false  | see [release line](#release-line) | - | - | Define from-to brackets to collect content |
 | `loader `  | true  | - | see [Loader options](#loader-options) | - | Responsible for loading pull request or issue data from GitHub |
