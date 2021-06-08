@@ -40,7 +40,7 @@ It means that in case when local machine/AIO configuration declares the same opt
 | `combine`  | false  | - | `releaseLine` | - | Provide a list of related namespaces. For example, if your project consists of multiple repositories and you want to create a changelog which will contain data from all repositories, you should use this option |
 | `releaseLine `  | false  | see [release line](#release-line) | - | - | Define from-to brackets to collect content |
 | `loader `  | true  | - | see [Loader options](#loader-options) | - | Responsible for loading pull request or issue data from GitHub |
-| `output `  | partially  | - | see [Output options](#output-options) | - | Output file configuration |
+| `output `  | false  | see see [Output options](#output-options) | see [Output options](#output-options) | - | Output file configuration |
 
 #### Namespace
 `<organization>/<repository>:<branch>`
