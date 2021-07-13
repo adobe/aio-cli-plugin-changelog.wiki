@@ -15,7 +15,7 @@ Processors are responsible for modifying the resulting data objects. In processo
 | labelRegExp | Regexp to filter labels. If the label matches this regexp it will be added to the results array as a value of `field` property|
 
 #### Example
-```
+``` json
 "processors": [
     {
         "name": "selected-labels",
