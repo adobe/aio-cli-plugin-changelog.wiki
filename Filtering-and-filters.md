@@ -12,7 +12,7 @@ Filters are responsible for filtering data received from the loader.
 | ------------- | ------------- | ------------- | ------------- |
 | name | false | base | Name of the filter |
 | level | false | - | To what level apply filter. See [level explanation](#level-property-explanation) |
-| conditions | true | - | List of conditions. See [conditions list](#conditions-list) and [condition item](#condition item) |
+| conditions | true | - | List of conditions. See [conditions list](#conditions-list) and [condition item](#condition-item) |
 
 
 Example: 
