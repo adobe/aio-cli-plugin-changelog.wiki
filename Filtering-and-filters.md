@@ -203,7 +203,7 @@ Let's imagine that we have the following data object:
 }
 ```
 and we want to filter all crossreferences where the repository is not `repo-1`. 
-To do it we need following configuration:
+To do it we need the following configuration:
 ``` json
 {
     "level": "crossreference",
