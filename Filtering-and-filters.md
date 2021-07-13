@@ -32,10 +32,9 @@ Example:
 ```
 
 #### Conditions list
-List of conditions that will be applied to data item.
-Conditions propery can be list of objects or list of array, depending on use case. The conditions applied one-by-one, according to it preferable to use most likely conditions first to improve perfomance.
 
-List of arrays need to be declared when `OR` condition is required.
+List of conditions that will be applied to the data item. This property can be represented as a list of objects or arrays, depending on the use case. They applied one by one, starting from the most likely conditions to improve performance.
+If you use OR condition, it should be declared as a list of arrays. 
 
 Example:
 ```
@@ -57,9 +56,9 @@ Example:
              ]
 ```
 
-In this example we use `OR` condition. With this conditions will be selected data where `state` property is `MEREGED` **OR** data type is `issue`. (If data `type` is `issue` the data will be selected whatever the `state` property is).
+In this example, we use `OR` condition. With these conditions will be selected data where `state` property is `MEREGED` **OR** data type is `issue`. (If data `type` is `issue` the data will be selected whatever the `state` property is).
 
-List of objects is usefull when `AND` condition is required.
+The list of objects is useful when the `AND` condition is required.
 ```
 "conditions": [
 
@@ -75,9 +74,9 @@ List of objects is usefull when `AND` condition is required.
     }
 ]
 ```
-In this example `AND` condition come in to play. The data will be selected ONLY in case when `state` is `MERGED` **AND** `type` is `pullrequest`.  
+In this example `AND` condition comes into play. The data will be selected ONLY in the case when `state` is `MERGED` **AND** `type` is `pullrequest`.  
 
-And of cource `AND` and `OR` conditions can be combinated.
+And of course `AND` and `OR` conditions can be combined.
 
 
 Example: 
@@ -104,7 +103,7 @@ Example:
                     ]
              ]
 ```
-In this example `OR` and `AND` conditions is used together. In this case data will be selected if data `state` is `MERGED` **AND** `type` is `pullrequest` **OR** data `type` is `issue`.
+In this example `OR` and `AND` conditions are used together. In this case, data will be selected if data `state` is `MERGED` **AND** `type` is `pullrequest` **OR** data `type` is `issue`.
 
 #### Condition item
 ```
@@ -118,7 +117,7 @@ In this example `OR` and `AND` conditions is used together. In this case data wi
 | ------------- | ------------- |
 | where | Data object property name |
 | condition | One of the condition operators. See [condition operators](condition-operators). |
-| value | Value that should match data object property (that declared as `where`) value. Supports `boolean` values. If property will be declared as boolean, the data object property value will be converted to boolean automatically |
+| value | Value that should match data object property (that declared as `where`) value. Supports `boolean` values. If the property will be declared as boolean, the data object property value will be converted to boolean automatically |
 
 #### Condition operators
 
@@ -126,8 +125,8 @@ In this example `OR` and `AND` conditions is used together. In this case data wi
 | ------------- | ------------- |
 | is | Values exactly match |
 | is not | Values don't match |
-| in | Data object property exactly one of the value from provided list |
-| not in | Data object property don't match any valuee from provided list |
+| in | Data object property exactly one of the values from provided list |
+| not in | Data object property don't match any values from provided list |
 
 **Examples:**
 * is
@@ -138,7 +137,7 @@ In this example `OR` and `AND` conditions is used together. In this case data wi
     "value": "issue"
 }
 ```
-Will be true if data object `type` property is `issue`.
+Will be true if the data object `type` property is `issue`.
 
 * is not
 ```
@@ -148,7 +147,7 @@ Will be true if data object `type` property is `issue`.
     "value": "issue"
 }
 ```
-Will be true if data object `type` property is not `issue`.
+Will be true if the data object `type` property is not an `issue`.
 
 * in
 ```
@@ -158,7 +157,7 @@ Will be true if data object `type` property is not `issue`.
     "value": ["issue", "pullrequest"]
 }
 ```
-Will be true if data object `type` property is one of value from the array (`issue` or `pullrequest`).
+Will be true if the data object `type` property is one of value from the array (`issue` or `pullrequest`).
 * not in
 ```
 {
@@ -167,11 +166,11 @@ Will be true if data object `type` property is one of value from the array (`iss
     "value": ["issue", "pullrequest"]
 }
 ```
-Will be true if data object `type` property is not any of the value from array (`issue` or `pullrequest`).
+This will be true if the data object `type` property is not any of the values from the array (`issue` or `pullrequest`).
 
 #### Level property explanation
-Sometimes we need to filter nested properties from data object, for that application configuration supports `level` property.
-Let's imagine that we have next data object:
+Sometimes we need to filter nested properties from the data objects, for that application configuration supports `level` property.
+Let's imagine that we have the next data object:
 ```
 {
     type: 'issue',
@@ -193,8 +192,8 @@ Let's imagine that we have next data object:
     ]
 }
 ```
-and we want to filter all crossreferences where repository is not `repo-1`. 
-To do it we need next configuration:
+and we want to filter all crossreferences where the repository is not `repo-1`. 
+To do it we need the next configuration:
 ```
 {
     "level": "crossreference",
@@ -208,7 +207,7 @@ To do it we need next configuration:
 }
 ```
 
-As result we will receive next data object:
+As result we will receive the next data object:
 ```
 {
     type: 'issue',
@@ -229,6 +228,6 @@ As result we will receive next data object:
 ### Custom filters
 * Create a new `<custom_name>.js` file under the `src/filters` folder.
 * Create a new class implementing `src/api/filter-interface` interface. 
-Note: The name of the file will be used as filter name.
+Note: The name of the file will be used as a filter name.
 * Use your custom filter name and configuration for `loader.config.exclude` config option.
 * To support condition mechanism in custom filters use `src/services/filter-condition` service
