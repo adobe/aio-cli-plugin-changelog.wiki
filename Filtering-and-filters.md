@@ -28,9 +28,9 @@ Filters are responsible for filtering data received from the loader.
 
 
 Example: 
-```
+``` json
 { 
-   "name": "base"
+   "name": "base",
    "level": "crossreference",
    "conditions": [
       {
@@ -49,42 +49,40 @@ List of conditions that will be applied to the data item. This property can be r
 If you use `OR` condition, it should be declared as a list of arrays. 
 
 Example:
-```
-"conditions": [
-                    [
-                        {
-                            "where": "state",
-                            "condition": "is",
-                            "value": "MERGED"
-                        }
-                    ],
-                    [
-                        {
-                            "where": "type",
-                            "condition": "is",
-                            "value": "issue"
-                        }
-                    ]
-             ]
+``` json
+  "conditions": [
+    [
+      {
+        "where": "state",
+        "condition": "is",
+        "value": "MERGED"
+      }
+    ],
+    [
+      {
+        "where": "type",
+        "condition": "is",
+        "value": "issue"
+      }
+    ]
+  ]
 ```
 
 In this example, we use `OR` condition. Using this configuration plugin returns data where the `state` property is `MEREGED` **OR** data type is `issue`. (If data `type` is `issue` the data will be selected whatever the `state` property is).
 
 If you need `AND` then a list of objects should be used.
-```
-"conditions": [
-
+``` json
+  "conditions": [
     {
-        "where": "state",
-        "condition": "is",
-        "value": "MERGED"
+      "where": "state",
+      "condition": "is",
+      "value": "MERGED"
     },
     {
-        "where": "type",
-        "condition": "is",
-        "value": "pullrequest"
+      "where": "type",
+      "condition": "is",
+      "value": "pullrequest"
     }
-]
 ```
 In this example `AND` condition comes into play. The data will be selected ONLY in the case when `state` is `MERGED` **AND** `type` is `pullrequest`.  
 
@@ -92,33 +90,33 @@ And of course `AND` and `OR` conditions can be combined.
 
 
 Example: 
-```
-"conditions": [
-                    [
-                        {
-                            "where": "state",
-                            "condition": "is",
-                            "value": "MERGED"
-                        },
-                        {
-                            "where": "type",
-                            "condition": "is",
-                            "value": "pullrequest"
-                        }
-                    ],
-                    [
-                        {
-                            "where": "type",
-                            "condition": "is",
-                            "value": "issue"
-                        }
-                    ]
-             ]
+``` json
+  "conditions": [
+    [
+      {
+        "where": "state",
+        "condition": "is",
+        "value": "MERGED"
+      },
+      {
+        "where": "type",
+        "condition": "is",
+        "value": "pullrequest"
+      }
+    ],
+    [
+      {
+        "where": "type",
+        "condition": "is",
+        "value": "issue"
+      }
+    ]
+  ]
 ```
 In this example `OR` and `AND` conditions are used together. In this case, data will be selected if data `state` is `MERGED` **AND** `type` is `pullrequest` **OR** data `type` is `issue`.
 
 #### Condition item
-```
+``` json
 {
     "where": "type",
     "condition": "is",
@@ -142,7 +140,7 @@ In this example `OR` and `AND` conditions are used together. In this case, data 
 
 **Examples:**
 * is
-```
+``` json
 {
     "where": "type",
     "condition": "is",
@@ -152,7 +150,7 @@ In this example `OR` and `AND` conditions are used together. In this case, data 
 Will be true if the data object `type` property is `issue`.
 
 * is not
-```
+``` json
 {
     "where": "type",
     "condition": "is not",
@@ -162,7 +160,7 @@ Will be true if the data object `type` property is `issue`.
 Will be true if the data object `type` property is not an `issue`.
 
 * in
-```
+``` json
 {
     "where": "type",
     "condition": "in",
@@ -171,7 +169,7 @@ Will be true if the data object `type` property is not an `issue`.
 ```
 Will be true if the data object `type` property is one of value from the array (`issue` or `pullrequest`).
 * not in
-```
+``` json
 {
     "where": "type",
     "condition": "not in",
@@ -182,8 +180,8 @@ This will be true if the data object `type` property is not any of the values fr
 
 #### Level property explanation
 Sometimes we need to filter nested properties from the data objects, for that application configuration supports `level` property.
-Let's imagine that we have the next data object:
-```
+Let's imagine that we have the following data object:
+``` js
 {
     type: 'issue',
     labels: [],
@@ -205,8 +203,8 @@ Let's imagine that we have the next data object:
 }
 ```
 and we want to filter all crossreferences where the repository is not `repo-1`. 
-To do it we need the next configuration:
-```
+To do it we need following configuration:
+``` json
 {
     "level": "crossreference",
     "conditions": [
@@ -219,8 +217,8 @@ To do it we need the next configuration:
 }
 ```
 
-As result we will receive the next data object:
-```
+As result we will receive a data object:
+``` js
 {
     type: 'issue',
     labels: [],
