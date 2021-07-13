@@ -1,3 +1,5 @@
+**Adobe Changelog Generator** is the core package that is used to generate a changelog file.
+
 # Configuration
 
 ## List of content
