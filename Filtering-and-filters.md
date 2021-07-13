@@ -1,17 +1,29 @@
+
 Filters are responsible for filtering data received from the loader.
+
+## List of content:
+
+- [Filters](#filters)
+  - [Base](#base)
+    - [Conditions list](#conditions-list)
+    - [Condition item](#condition-item)
+    - [Condition operators](#condition-operators)
+    - [Condition item](#condition-item)
+    - [Level property explanation](#level-property-explanation)
+- [Custom filters](#custom-filters)
 
 ### Filters
 
 | Available filters | Description
 | ------------- | ------------- |
-| [`base`](#base) | The base filter that supports complex configuration that allows filter data by different fields with `AND, OR, IS, IS NOT, IN, NOT IN` conditions. |
+| [`base`](#base) | The base filter supports a complex configuration that allows filtering data by different fields with `AND, OR, IS, IS NOT, IN, NOT IN` conditions. |
 
 #### Base
 
 | Options | Required | Default | Description
 | ------------- | ------------- | ------------- | ------------- |
 | name | false | base | Name of the filter |
-| level | false | - | To what level apply filter. See [level explanation](#level-property-explanation) |
+| level | false | - | To what level apply filter. For more details [level explanation](#level-property-explanation) |
 | conditions | true | - | List of conditions. See [conditions list](#conditions-list) and [condition item](#condition-item) |
 
 
@@ -34,7 +46,7 @@ Example:
 #### Conditions list
 
 List of conditions that will be applied to the data item. This property can be represented as a list of objects or arrays, depending on the use case. They applied one by one, starting from the most likely conditions to improve performance.
-If you use OR condition, it should be declared as a list of arrays. 
+If you use `OR` condition, it should be declared as a list of arrays. 
 
 Example:
 ```
@@ -56,9 +68,9 @@ Example:
              ]
 ```
 
-In this example, we use `OR` condition. With these conditions will be selected data where `state` property is `MEREGED` **OR** data type is `issue`. (If data `type` is `issue` the data will be selected whatever the `state` property is).
+In this example, we use `OR` condition. Using this configuration plugin returns data where the `state` property is `MEREGED` **OR** data type is `issue`. (If data `type` is `issue` the data will be selected whatever the `state` property is).
 
-The list of objects is useful when the `AND` condition is required.
+If you need `AND` then a list of objects should be used.
 ```
 "conditions": [
 
